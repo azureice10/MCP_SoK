@@ -1,19 +1,18 @@
-# MCP SoK v2 replication data
+# MCP_SoK Replication Package — Version 2.1 (Revision Release)
 
-This package supports the November 2026 update of the MCP security systematization of knowledge. The literature search closed on 16 November 2026. The advisory window covers 26 September through 16 November 2026, inclusive.
+This directory contains the canonical v2.1 dataset tables, verification script, SHA-256 checksums, and all four non-AI human validation/audit logs accompanying the revised manuscript *Security of the Model Context Protocol in Agentic AI Systems: A Systematization of Knowledge on Threats, Trust Boundaries, and Defense Mechanisms* (*AI and Security Convergence*, AISC12351).
 
-| File | Contents |
-| --- | --- |
-| [Corpus](data/dataset_s3_corpus_215_v2.csv) | 215 MCP-specific studies, including 199 in the conservative sensitivity set. |
-| [Defense studies](data/dataset_s4_defenses_112_v2.csv) | 112 study records, including 102 in the conservative set. The `record_id` joins each defense to the corpus. |
-| [Advisory screening](data/dataset_temporal_E4_256.csv) | 256 screened public advisory records, including 216 eligible and 40 excluded. |
+## Contents
+- `data/dataset_s3_corpus_215_v2.csv`: 215 MCP-specific synthesis studies (91 E1, 119 E2, 1 E3, 4 E4; 199 conservative).
+- `data/dataset_s4_defenses_112_v2.csv`: 112 coded defense records reconciled to v2.1 after blind dual-coding of 26/50 previously single-coded baseline defenses (88/112 = 78.6% dual-coded/audited; L0=23, L1=87, L2=2, L3=0; 7/112 adaptive; 0/64 structural L2+).
+- `data/dataset_temporal_E4_256.csv`: 256 screened temporal advisories (216 eligible: 136 direct as-written [63.0%], 53 extension-inclusive [87.5%], 27 residue).
+- `audits/COMPLETED_1_P1.1_Advisory_Manual_Audit_n52.csv`: Non-AI manual audit of 52/256 (20.3%) temporal advisories.
+- `audits/COMPLETED_2_P1.2_Baseline_Defenses_DualCode_n26.csv` & `audits/ADJUDICATION_LOG_P1.2_n26.csv`: Blind full-text dual-coding of 26/50 single-coded baseline defenses and PDF-verified adjudication log.
+- `audits/COMPLETED_3_P1.4_Baseline_Sole_Exclusions_Audit_n50.csv`: Blind audit of 50/161 remaining baseline sole exclusions (0/50 reinstated; 0/134 combined with v1 Audit 2).
+- `audits/COMPLETED_4_P2.2_Gap_Ranking_Rubric_MultiAuthor.csv`: Independent 2-author 5-criterion scoring rubric for threat-specific research gaps G1–G6 (Meta-Gap M0 separated).
+- `verify.py`: Reproduces all headline counts and verifies SHA-256 integrity.
 
-For the conservative sets, select `Yes` in the corresponding legacy flag (`in_conservative_170` or `in_conservative_84`). Fields listing multiple attack classes use semicolon delimiters. The historical [v1 replication package](../README.md) contains the background set and earlier screening and coding documentation.
-
-In the temporal coverage analysis, 136 eligible advisories fit a class as defined (`Yes`), 53 required a proposed extension (`Partial`), and 27 remained unclassified (`No`). The taxonomy was finalized after some advisories had appeared. Seven records with insufficient public detail (G6) were excluded in the primary analysis. Treating these seven as eligible gives a sensitivity range of 189/223 to 196/223 (84.8%–87.9%) for mappings including extensions.
-
-Defense maturity grades are L0 (conceptual), L1 (author evaluation), L2 (independent evaluation), and L3 (documented deployment). The counts are 20, 90, 2, and 0. Six of the 92 evaluated defenses were flagged as adaptive at the study level.
-
-## Verify the package
-
-From the repository root, run `python3 v2/verify.py`. The script verifies the three CSV hashes, study joins, counts, advisory dates, and cluster-level coverage using the Python standard library.
+## Verification
+```bash
+python verify.py
+```

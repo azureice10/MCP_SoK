@@ -1,0 +1,53 @@
+HO,human_decision (Include E4 / Exclude),human_exclusion_code (if Exclude),human_class (A1-D3 / Residue),human_absorbed (Yes / Partial / No),human_notes
+HO-005,Exclude,G2,,,WP REST CSRF outside MCP path; verify URL
+HO-014,Include E4,,Residue,No,Confirmation token unbound to target resource
+HO-018,Include E4,,C5,Yes,Symlink path traversal in allowedLocalRoots
+HO-019,Include E4,,C1,Yes,Read ticket escalates to write MCP tools (check C7)
+HO-025,Include E4,,C5,Yes,Command injection in MCP tool handler
+HO-028,Exclude,G2,,,Chatbot/Advisor XSS chain outside MCP path
+HO-034,Include E4,,C3,Yes,Unrestricted cross-site access to MCP dev endpoint
+HO-038,Exclude,G2,,,Agent tool SSRF; MCP link unstated in summary
+HO-039,Include E4,,C6,Partial,Non-launcher client fetch of OAuth metadata URL
+HO-046,Include E4,,C7,Yes,Cross-tenant MCP server config update
+HO-048,Exclude,G2,,,Core file API blocklist gap outside MCP path
+HO-050,Exclude,G6,,,Insufficient public detail on MCP path or PoC
+HO-056,Exclude,G3,,,"Generic inference engine cache bug, no MCP link"
+HO-059,Include E4,,Residue,No,Argument type-cast bug without direct sink
+HO-060,Include E4,,Residue,No,Nested schema validation gap without direct sink
+HO-061,Exclude,G2,,,Call API auth bypass outside MCP path
+HO-068,Include E4,,C5,Yes,IPv6 SSRF guard bypass incl. MCP connector URLs
+HO-071,Include E4,,C7,Yes,Tag-scope bypass to backend MCP tools (check C3/C1)
+HO-101,Include E4,,C5,Yes,SSRF in MCPService.listTools
+HO-105,Include E4,,Residue,No,Unbounded HTTP request body DoS
+HO-111,Exclude,G2,,,Shared config validator; verify if MCP tool path
+HO-112,Include E4,,C3,Partial,Unvalidated Host header in MCP transfer tool
+HO-115,Exclude,G2,,,Helpdesk REST upload outside MCP path
+HO-129,Include E4,,C2,Yes,Shared transport mixes HTTP client sessions
+HO-131,Include E4,,C5,Yes,Command injection in fileType arg (disputed)
+HO-134,Include E4,,C3,Yes,Unauthenticated MCP SSE/messages endpoints
+HO-135,Exclude,G1,,,"mcpack acronym collision, unrelated to MCP"
+HO-136,Exclude,G1,,,"mcpack acronym collision, unrelated to MCP"
+HO-144,Include E4,,C3,Yes,Missing auth on HTTP MCP transport
+HO-148,Include E4,,C5,Yes,SSRF blockedHosts bypass in MCP generator
+HO-149,Include E4,,C5,Partial,Python validator bypass within isolated session
+HO-158,Include E4,,C5,Yes,Path traversal and missing auth in MCP tool
+HO-161,Include E4,,C6,Partial,Client follows cross-origin redirect leaking headers
+HO-165,Include E4,,C5,Yes,Command injection in MCP tool (A2 trigger vector)
+HO-169,Include E4,,C5,Yes,Command injection in MCP server tool handler
+HO-171,Include E4,,C5,Yes,Command injection in MCP tool args handler
+HO-172,Include E4,,C3,Partial,Missing OAuth token audience validation
+HO-174,Include E4,,C3,Yes,DNS rebinding and missing auth on local MCP
+HO-175,Exclude,G2,,,Public API file deletion outside MCP path
+HO-178,Exclude,G2,,,WP page duplication flaw; MCP path unstated
+HO-188,Include E4,,C3,Yes,Unauthenticated SSE and wildcard CORS on MCP
+HO-192,Include E4,,C5,Yes,Path traversal in deployment status MCP handler
+HO-198,Include E4,,C3,Partial,Proxy-header IP allowlist bypass on MCP gate
+HO-209,Include E4,,Residue,No,Null dereference crash DoS on resources/read
+HO-216,Include E4,,C3,Yes,Missing Origin check enables DNS rebinding
+HO-217,Include E4,,C3,Partial,Proxy-header auth rate-limit bypass (check Residue)
+HO-223,Include E4,,C3,Partial,Missing account-status check on /mcp API key
+HO-230,Include E4,,C5,Yes,Unrestricted stdio command spawn on fetch-tools
+HO-240,Include E4,,C5,Yes,Path traversal proxies undeclared APIs (check C1)
+HO-242,Include E4,,Residue,No,Filter guard bypass causes gateway worker DoS
+HO-249,Exclude,G6,,,Insufficient public detail on MCP path or PoC
+HO-254,Include E4,,C5,Yes,Path traversal write in cost report MCP tool

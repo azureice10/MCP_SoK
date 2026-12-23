@@ -1,12 +1,12 @@
 # MCP_SoK: Replication Package and Supplementary Research Dataset
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24362766.svg)](https://doi.org/10.5281/zenodo.24362766)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24362765.svg)](https://doi.org/10.5281/zenodo.24362765)
 
 **Paper title:** *Security of the Model Context Protocol in Agentic AI Systems: A Systematization of Knowledge on Threats, Trust Boundaries, and Defense Mechanisms*  
 **Journal:** *AI and Security Convergence* (Bon View Publishing), manuscript under review  
 **Authors:** Raden Budiarto Hadiprakoso\*, I Komang Setia Buana, and Herman Kabetta (*Politeknik Siber dan Sandi Negara, Indonesia*)
 
-> **Current version: v2 (19 November 2026).** The revised manuscript reports an update search (16 November 2026) and a temporal coverage test of the taxonomy. Its data are in [`v2/`](v2/README.md): 215 corpus studies, 112 defense records, and 256 screened advisories, with SHA-256 checksums and a verification script (`python v2/verify.py`). The manuscript cites the Zenodo archive of release `v2.0.2`, DOI [10.5281/zenodo.24362766](https://doi.org/10.5281/zenodo.24362766) (all versions: [10.5281/zenodo.24362765](https://doi.org/10.5281/zenodo.24362765)). Its `v2/` data are identical to commit [`64bb5a1`](https://github.com/azureice10/MCP_SoK/tree/64bb5a12b8898aba6685dedc75cf03bf68add0cf/v2) (tag `v2.0`).
+> **Current version: v2.1 (December 2026).** The revised manuscript reports an update search (16 November 2026), a temporal coverage test of the taxonomy, and four revision audits. Its data are in [`v2/`](v2/README.md): 215 corpus studies, 112 defense records, 256 screened advisories, and the audit logs, with SHA-256 checksums and a verification script (`python v2/verify.py`). The Zenodo concept DOI [10.5281/zenodo.24362765](https://doi.org/10.5281/zenodo.24362765) covers all versions. The earlier release `v2.0.2` ([10.5281/zenodo.24362766](https://doi.org/10.5281/zenodo.24362766)) predates the v2.1 defense adjudication and does not contain the audit logs.
 >
 > Everything outside `v2/` is the **v1 replication package of the original search** (frozen 14 November 2026: 179 corpus studies, 88 defense records). It remains the record of the original screening, coding, and audits that v2 builds on.
 
@@ -18,7 +18,7 @@ The manuscript, its figures, and editorial correspondence are not distributed in
 
 | Version | Date | Scope | Location |
 | :--- | :--- | :--- | :--- |
-| **v2** | 19 November 2026 | Original search plus update search; 215 corpus studies (199 conservative), 112 defense records (102 conservative), 256 screened advisories for the temporal coverage test | [`v2/`](v2/README.md) |
+| **v2.1** | December 2026 | v2 plus four revision audits and the adjudicated defense codes; 215 corpus studies (199 conservative), 112 defense records (102 conservative), 256 screened advisories for the temporal coverage test | [`v2/`](v2/README.md) |
 | v1 | 14 November 2026 (frozen) | Original search; 179 corpus studies (170 conservative), 88 defense records (84 conservative), 22-record E4 validation set | `supplementary/`, `data/`, `codebooks/`, `evidence/`, `reports/`, `manifests/` |
 
 One v1 corpus record (`S-Corpus-030` / `S-Def-47`) was excluded under IC1 in v2 because its publisher lists 30 March 2024, before the review window. The v1 files are kept unchanged as the frozen record of the original search.
@@ -35,15 +35,17 @@ MCP_SoK/
 ├── LICENSE-DATA                                           # CC BY 4.0 (datasets and documentation)
 ├── README.md                                              # This file
 ├── requirements.txt                                       # Python dependencies of the v1 scripts
-├── v2/                                                    # Current version (19 November 2026)
+├── v2/                                                    # Current version (v2.1, December 2026)
 │   ├── README.md                                          # Contents, coding conventions, and headline results
-│   ├── SHA256SUMS                                         # Checksums of the three v2 CSV files
+│   ├── SHA256SUMS                                         # Checksums of the v2 data and audit files
 │   ├── verify.py                                          # Standard-library verification of the v2 counts
+│   ├── audits/                                            # Four revision audits and the defense adjudication log
 │   └── data/
 │       ├── dataset_s3_corpus_215_v2.csv                   # 215 MCP-specific studies (199 conservative)
 │       ├── dataset_s4_defenses_112_v2.csv                 # 112 defense records (102 conservative)
 │       └── dataset_temporal_E4_256.csv                    # 256 screened advisories (216 eligible)
-├── supplementary/                                         # v1 supplementary files
+├── supplementary/                                         # Supplementary files
+│   ├── MCP_SoK_Supplementary_Research_Dataset_v2.1.md     # v2.1 Supplementary Research Dataset
 │   ├── MCP_SoK_Supplementary_Material_Revised.md          # v1 Tables S1–S7 & Sections S3, S5, S6
 │   └── MCP_SoK_Supplementary_Research_Dataset.md          # v1 Supplementary Dataset (S-Spec, S-E4, S-Corpus, S-Defenses)
 ├── data/                                                  # v1 frozen datasets
@@ -96,7 +98,7 @@ MCP_SoK/
 
 ## 3. Summary Statistics
 
-### 3.1 v2 (19 November 2026)
+### 3.1 v2.1 (December 2026)
 
 | Metric | Full corpus | Conservative sensitivity set |
 | :--- | :---: | :---: |
@@ -104,9 +106,9 @@ MCP_SoK/
 | **MCP-specific synthesis corpus** | **215** (178 retained + 37 new) | **199** |
 | **Evidence tiers (`E1 / E2 / E3 / E4`)** | **91 / 119 / 1 / 4** | **85 / 109 / 1 / 4** |
 | **Primary layers (`A / B / C / D`)** | **99 / 3 / 99 / 14** | **96 / 2 / 89 / 12** |
-| **Defense records (`primary / secondary / proposal`)** | **112** (`83 / 12 / 17`) | **102** (`79 / 10 / 13`) |
-| **Defense maturity (`L0 / L1 / L2 / L3`)** | **20 / 90 / 2 / 0** | **16 / 84 / 2 / 0** |
-| **Adaptive evaluations among evaluated defenses** | **6 / 92** (6.5%) | **6 / 86** (7.0%) |
+| **Defense records (`primary / secondary / proposal`)** | **112** (`82 / 12 / 18`) | **102** (`78 / 10 / 14`) |
+| **Defense maturity (`L0 / L1 / L2 / L3`)** | **23 / 87 / 2 / 0** | **19 / 81 / 2 / 0** |
+| **Adaptive evaluations among evaluated defenses** | **7 / 89** (7.9%) | **7 / 83** (8.4%) |
 | **Temporal coverage test** | **256** screened, **216** eligible: 136 fit a class as written, 53 with an extension, 27 residue | – |
 
 ### 3.2 v1, original search (frozen 14 November 2026)

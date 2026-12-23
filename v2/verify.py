@@ -1,4 +1,4 @@
-"""Verify the public v2 CSVs and reproduce their headline counts."""
+"""Verify the public v2.1 CSVs, human audit logs, and reproduce headline counts."""
 import csv
 import hashlib
 from collections import Counter, defaultdict
@@ -12,8 +12,8 @@ def require(condition, message):
         raise SystemExit(message)
 
 
-def read_csv(name):
-    with (ROOT / "data" / name).open(encoding="utf-8", newline="") as stream:
+def read_csv(relpath):
+    with (ROOT / relpath).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
@@ -30,11 +30,13 @@ def counts(rows, key):
 
 def main():
     for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
         expected, name = line.split(maxsplit=1)
         actual = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
         require(actual == expected, f"SHA-256 mismatch: {name}")
 
-    corpus = read_csv("dataset_s3_corpus_215_v2.csv")
+    corpus = read_csv("data/dataset_s3_corpus_215_v2.csv")
     studies = index(corpus, "record_id", 215)
     require(counts(corpus, "tier") == {"E1": 91, "E2": 119, "E3": 1, "E4": 4},
             "Unexpected study tiers")
@@ -42,20 +44,26 @@ def main():
             "Unexpected conservative corpus size")
     require("S-Corpus-030" not in counts(corpus, "Dataset_ID"), "IC1 exclusion missing")
 
-    defenses = read_csv("dataset_s4_defenses_112_v2.csv")
+    defenses = read_csv("data/dataset_s4_defenses_112_v2.csv")
     index(defenses, "record_id", 112)
     for row in defenses:
         study = studies.get(row["record_id"])
         require(study and study["tier"] == row["evidence_tier"],
                 f"Invalid defense-to-corpus link: {row['record_id']}")
+        require(study["role"] == row["defense_role"]
+                and study["claimed_classes"] == row["classes_claimed"]
+                and study["evaluated_classes"] == row["classes_evaluated"],
+                f"Corpus/defense parity mismatch: {row['record_id']}")
     require(counts(defenses, "in_conservative_84")["Yes"] == 102,
             "Unexpected conservative defense count")
-    require(counts(defenses, "maturity_level") == {"L0": 20, "L1": 90, "L2": 2},
-            "Unexpected defense maturity counts")
-    require(counts(defenses, "adaptive_evaluation")["Yes"] == 6,
-            "Unexpected adaptive defense count")
+    # v2.1 adjudicated counts after n=26 blind dual-coding of single-coded baseline defenses:
+    # S-Def-11, S-Def-15, S-Def-40 -> L0; S-Def-67 -> adaptive=Yes; 88/112 (78.6%) dual-coded/audited.
+    require(counts(defenses, "maturity_level") == {"L0": 23, "L1": 87, "L2": 2},
+            f"Unexpected defense maturity counts: {counts(defenses, 'maturity_level')}")
+    require(counts(defenses, "adaptive_evaluation")["Yes"] == 7,
+            f"Unexpected adaptive defense count: {counts(defenses, 'adaptive_evaluation')['Yes']}")
 
-    advisories = read_csv("dataset_temporal_E4_256.csv")
+    advisories = read_csv("data/dataset_temporal_E4_256.csv")
     index(advisories, "HO", 256)
     require(counts(advisories, "decision") == {"Include E4": 216, "Exclude": 40},
             "Unexpected screening counts")
@@ -74,8 +82,16 @@ def main():
             "Unexpected direct-fit cluster count")
     require(sum("No" not in fits for fits in clusters.values()) == 123,
             "Unexpected extension-inclusive cluster count")
-    print("Verified: 215 corpus records, 112 defenses, and 216 of 256 eligible advisories.")
-    print("Temporal coverage: 136 direct fits, 53 extensions, and 27 unclassified.")
+
+    # Verify revision audit tables
+    require(len(read_csv("audits/COMPLETED_1_P1.1_Advisory_Manual_Audit_n52.csv")) == 52, "Expected 52 advisory audit rows")
+    require(len(read_csv("audits/COMPLETED_2_P1.2_Baseline_Defenses_DualCode_n26.csv")) == 26, "Expected 26 defense dual-code rows")
+    require(len(read_csv("audits/ADJUDICATION_LOG_P1.2_n26.csv")) == 26, "Expected 26 defense adjudication log rows")
+    require(len(read_csv("audits/COMPLETED_3_P1.4_Baseline_Sole_Exclusions_Audit_n50.csv")) == 50, "Expected 50 sole-exclusion audit rows")
+    require(len(read_csv("audits/COMPLETED_4_P2.2_Gap_Ranking_Rubric_MultiAuthor.csv")) == 6, "Expected 6 gap-rubric rows")
+
+    print("Verified v2.1: 215 corpus records, 112 defenses (L0=23, L1=87, L2=2; 7 adaptive; 88/112 dual-coded),")
+    print("216 of 256 eligible advisories (136 direct, 53 partial, 27 residue), and all 4 human audit artifacts.")
 
 
 if __name__ == "__main__":

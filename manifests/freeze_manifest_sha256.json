@@ -13,8 +13,8 @@
    "sha256": "648b00a51bd355cc92880a5f60a27dafebc5f58f35f3c8dd21df7bc6763a14f7"
   },
   "CITATION.cff": {
-   "size_bytes": 1115,
-   "sha256": "7b6146ff176bac26f9b4ce5832f751a6306db496f4292311d4151d3b0004b05a"
+   "size_bytes": 1069,
+   "sha256": "b285dbe2289133014b21baf890f5ab697e61176b26b21150c82f4d5158367344"
   },
   "LICENSE": {
    "size_bytes": 1125,
@@ -25,8 +25,8 @@
    "sha256": "f76ddd50edc37df93c38229cd6d5ea0492505b86ca1dad99ebda9eedf8dddfb6"
   },
   "README.md": {
-   "size_bytes": 11536,
-   "sha256": "35c35dbfe2f75bab6c28f47277c92ecb145d4df8141b372514893466d27d6024"
+   "size_bytes": 11749,
+   "sha256": "e2d25c91237c31a58df3ddfba5895c0b62172405f990543e145fc07bae5c6688"
   },
   "codebooks/Defense_Coding_Guidelines_v1.1.md": {
    "size_bytes": 16325,
@@ -185,6 +185,14 @@
     "CITATION.cff"
    ],
    "reason": "Zenodo DOI of release v2.0.2 (10.5281/zenodo.24362766; concept DOI 10.5281/zenodo.24362765) added."
+  },
+  {
+   "date": "2026-12-23",
+   "files": [
+    "README.md",
+    "CITATION.cff"
+   ],
+   "reason": "Documentation updated for v2.1: adjudicated defense counts, revision audits, and concept DOI. No frozen dataset, codebook, or supplementary file changed."
   }
  ]
 }
