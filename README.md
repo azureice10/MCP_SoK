@@ -38,6 +38,7 @@ MCP_SoK/
 ├── v2/                                                    # Current version (v2.1, December 2026)
 │   ├── README.md                                          # Contents, coding conventions, and headline results
 │   ├── SHA256SUMS                                         # Checksums of the v2 data and audit files
+│   ├── sensitivity.py                                     # Monte Carlo sensitivity analyses (Sections 6.5 and 8.2)
 │   ├── verify.py                                          # Standard-library verification of the v2 counts
 │   ├── audits/                                            # Four revision audits and the defense adjudication log
 │   └── data/

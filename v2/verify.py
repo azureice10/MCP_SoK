@@ -56,6 +56,11 @@ def main():
                 f"Corpus/defense parity mismatch: {row['record_id']}")
     require(counts(defenses, "in_conservative_84")["Yes"] == 102,
             "Unexpected conservative defense count")
+    status = index(read_csv("audits/DEFENSE_CODING_STATUS_n112.csv"), "record_id", 112)
+    require({(r["Dataset_ID"], r["record_id"]) for r in status.values()}
+            == {(r["Dataset_ID"], r["record_id"]) for r in defenses}
+            and counts(status.values(), "coding_status")["single_coded"] == 24,
+            "Unexpected defense coding status")
     # v2.1 adjudicated counts after n=26 blind dual-coding of single-coded baseline defenses:
     # S-Def-11, S-Def-15, S-Def-40 -> L0; S-Def-67 -> adaptive=Yes; 88/112 (78.6%) dual-coded/audited.
     require(counts(defenses, "maturity_level") == {"L0": 23, "L1": 87, "L2": 2},
